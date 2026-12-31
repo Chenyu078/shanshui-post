@@ -2,12 +2,65 @@
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f4f0e6;color:#333e38;font:16px 'Songti SC','Noto Serif CJK SC',serif}main{max-width:580px;margin:auto;padding:22px 19px 50px}header{display:flex;align-items:center;gap:10px;letter-spacing:4px;font-size:20px;margin-bottom:20px}b{color:white;background:#a34430;padding:5px 3px 5px 7px;font-size:15px;border-radius:4px;transform:rotate(-5deg)}small{margin-left:auto;color:#796e59;font:12px Georgia;letter-spacing:2px}canvas,img{width:100%;display:block;box-shadow:0 10px 24px #4739261c}button,a,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;background:none;border:0;padding:12px 4px;letter-spacing:2px;text-decoration:none;text-align:center}nav{display:flex;justify-content:space-around;margin:8px 0 16px}nav button{font-size:14px;border-bottom:2px solid transparent}button[aria-pressed=true]{color:#983b2c;border-color:currentColor}textarea,input,article{border:0;width:100%;border-radius:3px;background:#fffcf4;padding:14px 18px}textarea,article{line-height:34px;background:repeating-linear-gradient(#fffcf4 0 33px,#eae3d4 33px 34px) 0 10px;resize:vertical;display:block;white-space:pre-wrap;overflow-wrap:anywhere}aside,p{color:#696459;font:13px/1.8 system-ui}aside{text-align:right;margin:5px 0 12px}section{display:flex;background:#fffcf4}section button{min-width:65px;font-size:14px}.action{display:block;background:#86392e;color:#fffaf0;width:100%;border-radius:4px;padding:15px;letter-spacing:4px}footer{text-align:center}#note{color:#983b2c}article{animation:open 1s ease-out;margin:20px 0}@keyframes open{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}h2{font-weight:400;letter-spacing:4px;font-size:21px}
 </style>
+<style>
+dialog{background:transparent;border:0;color:#fff8eb;width:min(94vw,420px);text-align:center;overflow:visible}dialog::backdrop{background:#26231ef2}#env{margin:56px auto 28px;position:relative;width:95%;aspect-ratio:1.65;background:linear-gradient(148deg,#ebdabc,#c4a87d);box-shadow:0 22px 42px #0006;perspective:900px}
+#env:before,#env:after{content:"";position:absolute;inset:0;background:#e8d3af;clip-path:polygon(0 100%,50% 36%,100% 100%)}
+#env:after{background:linear-gradient(#f5e6ca,#d3b992);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top}
+#wax{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:2;width:80px;height:78px;border-radius:48% 54% 45% 52%;background:radial-gradient(ellipse at 68% 73%,#b84530,#852012 57%,#5c1109 60%,#d8593d 66%,#7e160c 75%);box-shadow:1px 5px 7px #44140277,inset 2px 2px 3px #ff997b;color:#ffbd88;font-size:33px;text-shadow:0 2px 2px #521309;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#env.press #wax{transform:translate(-50%,-50%) scale(.88);transition:.45s}
+#env.fold:after{animation:fold .72s both}#env.fold #wax{animation:appear .85s both}
+#env.opened:after{transform:rotateX(168deg);transition:.65s}#env.opened #wax{opacity:0;transform:translate(-50%,-140%) rotate(-25deg);transition:.45s}
+#env.sent{transform:translateY(-36px) rotate(-6deg);opacity:0;transition:.65s}
+@keyframes fold{from{transform:rotateX(145deg)}}@keyframes appear{0%,65%{opacity:0}100%{opacity:1}}
+#instruction{letter-spacing:2px}#cancel{color:#e6d5b9;font-size:14px}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
+#ritual{overflow-x:clip;overflow-y:auto;max-height:97dvh}
+#ritual:has(.sent) #wax{pointer-events:none}
+#env.sent{opacity:1;transform:none;animation:post 1.85s forwards}
+@keyframes post{0%,16%{transform:scale(1)}42%{transform:translateY(-12%) scale(.68) rotate(-6deg)}63%{transform:translateY(1%) scale(.65)}93%,100%{transform:translateY(91%) scale(.65)}}
+#slot{height:0;position:relative;pointer-events:none;z-index:4}
+#slot div{position:absolute;width:89%;height:220px;left:5.5%;top:-51px;border-radius:12px 12px 0 0;background:linear-gradient(100deg,#77211c,#ab392b 44%,#79241c);border-top:8px solid #351611;box-shadow:inset 0 4px #d17d55,0 -4px #ac5642;color:#ffda9e;padding:26px 0;letter-spacing:8px;opacity:0}
+.sent+#slot div{animation:mail 1.9s both}
+@keyframes mail{0%,25%{opacity:0;transform:translateY(60px)}40%,94%{opacity:1;transform:none}100%{opacity:0}}
+#env.opened #wax{clip-path:polygon(0 0,52% 0,43% 36%,58% 49%,42% 100%,0 100%)}
+#env.opened:after{transition-delay:.15s}
+#env.fold #wax:active{filter:brightness(.78)}
+@media(prefers-reduced-motion:reduce){#env.sent{opacity:0}}
+#ritual{overflow:hidden;padding:30px 16px 46px}
+#ritual::backdrop{background:radial-gradient(ellipse at 48% 40%,#574236fb,#1a1614fc);backdrop-filter:blur(9px)}
+#env{isolation:isolate;background:linear-gradient(35deg,#e7d1a7 46%,#927855 47%,#5e4832 65%);border-radius:4px}
+#env:before{z-index:2;background:linear-gradient(155deg,#fff2d6,#cfac78);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+#env:after{z-index:3;background:linear-gradient(165deg,#f8eacb,#e1c295 55%,#ad8355)}
+#env #wax{z-index:5}
+#env #wax:before{content:"";position:absolute;inset:14%;border:1px solid #e39a65;border-radius:50%;box-shadow:0 1px 2px #561306}
+#leaf{position:absolute;inset:6% 5%;background:repeating-linear-gradient(#fff6df 0 23px,#dfd1b8 23px 24px);box-shadow:0 2px 8px #472f2333;color:#705337;letter-spacing:6px;padding:26px 0;z-index:1;opacity:0}
+#env.fold #leaf{animation:tuck .78s both}
+@keyframes tuck{from{opacity:1;transform:translateY(-53%) rotate(-4deg)}90%{opacity:1}to{opacity:0}}
+#env.fold:after{animation:fold .67s .5s both}
+#env.fold #wax{animation:pool .6s 1s both}
+@keyframes pool{0%{transform:translate(-50%,-50%) scale(.08);opacity:0}75%{transform:translate(-50%,-50%) scale(.9)}100%{transform:translate(-50%,-50%) scale(.82)}}
+#env.fold.press #wax{animation:none;transform:translate(-50%,-50%) scale(1.1)}
+#env.sent #wax{animation:stamp .86s both}
+@keyframes stamp{0%{transform:translate(-50%,-50%) scale(.88);color:transparent}34%{transform:translate(-50%,-50%) scale(1.14,.99);color:transparent}63%{transform:translate(-50%,-50%) scale(.97);color:#ffdfa2}100%{transform:translate(-50%,-50%) scale(1)}}
+#env.sent #wax:after{content:"";position:absolute;inset:-3px;border-radius:50%;background:radial-gradient(circle,#432315 22%,#7d462b 30%,#cfa054 33%,#705023 37%,#e7bd70 55%,#815220 65%,#eccd8b 69%,#805322);box-shadow:0 8px 15px #371b0ca6;animation:lift .88s both}
+@keyframes lift{0%{transform:translateY(-66%) scale(1.32);opacity:0}32%,47%{transform:scale(1);opacity:1}100%{transform:translateY(-105%) scale(1.22);opacity:0}}
+#env.sent{animation:post 1.85s .72s forwards}
+.sent+#slot div{animation:mail 1.9s .72s both;border-top:10px solid #251510;box-shadow:0 -5px 0 #c68758,0 -10px 1px #5e2118,inset 0 3px #ce7954,inset 0 8px #812919}
+#env.opened:after{animation:unfold .85s .17s both}
+@keyframes unfold{0%{transform:rotateX(0);z-index:3}51%{z-index:3}52%{z-index:0}100%{transform:rotateX(158deg);z-index:0}}
+#env.opened #leaf{animation:extract 1.25s .78s both}
+@keyframes extract{0%{opacity:0}22%{opacity:1}65%{transform:translateY(-60%) rotate(-2deg);z-index:1}66%{z-index:6}100%{opacity:1;transform:translateY(0) scale(1.18,1.5);z-index:6}}
+#env.opened #wax:after{content:"";position:absolute;inset:0;background:#f5dfb2;clip-path:polygon(51% 0,42% 38%,56% 50%,40% 100%,47% 100%,62% 49%,48% 36%,55% 0)}
+#env.opened #wax{clip-path:none;transition-delay:.26s}
+@media(prefers-reduced-motion:reduce){#leaf{display:none}#env.sent #wax:after{display:none}}
+</style>
+<dialog id=ritual aria-labelledby=instruction><h2 id=caption></h2><div id=env><div id=leaf>见字如晤</div><button id=wax aria-label="确认封缄或拆信">晤</button></div><div id=slot aria-hidden=true><div>山水邮局</div></div><div id=instruction></div><button id=cancel>返回</button></dialog>
 <main><header><b>笺</b>见字如晤<small>山 水 邮 局</small></header>
 <canvas id=art width=1440 height=720></canvas>
 <form id=write><nav id=themes></nav><textarea id=bodytext rows=4 placeholder="展信佳，&#10;今天想同你说……" aria-label="信件正文" required></textarea><aside id=count></aside></form>
-<form id=lock><h2 id=titlebar hidden>有一封信，候你亲启</h2><section><input type=password required id=pass autocomplete=off placeholder="约定一个拆信口令" aria-label="拆信口令"><button type=button id=show>显示</button></section><p id=hint>用一句难猜的长话，另行告诉对方。口令无法找回。</p><button class=action id=seal>封缄 · 制作明信片</button></form>
-<footer id=result hidden><img id=card alt="带取信二维码的山水明信片"><p id=guide>请发送原图，另告口令。对方识别图中二维码即可拆信。</p><button id=share class=action>分享明信片</button><a download="见字如晤.png" id=save>保存原图</a>　<button id=edit>返回修改</button></footer>
-<article hidden id=letter></article><p role=status id=note></p><footer><a id=again hidden>我也写一封</a></footer></main>
+<form id=lock><h2 id=titlebar hidden>一封远信，候你亲启</h2><section><input type=password required id=pass autocomplete=off placeholder="约定一个拆信口令" aria-label="拆信口令"><button type=button id=show>显示</button></section><p id=hint>用一句难猜的长话，另行告诉对方。口令无法找回。</p><button class=action id=seal>折信 · 准备封缄</button></form>
+<footer id=result hidden><img id=card alt="带取信二维码的山水明信片"><p id=guide>信已封好。请分享原图，另告口令。对方识别图中二维码即可拆信。</p><button id=share class=action>分享明信片</button><a download="见字如晤.png" id=save>保存原图</a>　<button id=edit>返回修改</button></footer>
+<article hidden id=letter></article><p role=status id=note></p><footer><a id=again hidden>回赠一笺</a></footer></main>
 <script>
 /*
                                  Apache License
@@ -1516,11 +1569,54 @@ let im=c.getImageData(0,0,1440,720),d=im.data;for(let i=0;i<d.length;i+=4){let n
 function choose(i){theme=i;paint(i);[...$('themes').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 names.forEach((n,i)=>{let b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>choose(i);$('themes').append(b)})
 choose([0,1,2].includes(theme)?theme:0)
+function ceremony(){
+return new Promise(resolve=>{
+ const box=$('ritual'),env=$('env'),wax=$('wax')
+ let start,timer,done=false
+ $('caption').textContent=reading?'故人来信':'一纸心意，静候君启'
+ $('instruction').textContent=reading?'向上滑开火漆，或轻点亲启':'长按火漆落印，或轻点封缄'
+ env.className=reading?'':'fold'
+ const reset=()=>{clearTimeout(timer);env.classList.remove('press')}
+ function finish(){
+ if(done||!box.open)return
+ done=true;$('instruction').textContent=reading?'见字如晤':'落印，入邮。';reset();env.className=reading?'opened':'sent'
+ setTimeout(()=>{box.close();resolve(true)},globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?100:reading?2100:2650)}
+ const cancel=()=>{if(!done){reset();box.close();resolve(false)}}
+ box.oncancel=e=>{e.preventDefault();cancel()}
+ $('cancel').onclick=cancel
+ wax.onpointerdown=e=>{start=e.clientY;wax.setPointerCapture(e.pointerId);env.classList.add('press');if(!reading)timer=setTimeout(finish,550)}
+ wax.onpointermove=e=>{if(reading&&wax.hasPointerCapture(e.pointerId)&&start-e.clientY>32)finish()}
+ wax.onpointerup=wax.onpointercancel=reset
+ wax.onclick=finish;box.showModal();wax.focus()
+})}
 function postcard(url){
 let Q=require('./index'),q=new Q(0,0);q.addData(url);q.make()
 let a=document.createElement('canvas');a.width=1440;a.height=1320;let c=a.getContext('2d');c.fillStyle='#fffaf0';c.fillRect(0,0,1440,1320);c.drawImage(A,0,0)
-c.fillStyle='#303d37';c.font='50px "Songti SC",serif';c.fillText(poems[theme],90,965);c.fillStyle='#9b4231';c.font='32px serif';c.fillText('见 字 如 晤   /   '+new Date().toLocaleDateString('sv-SE').replaceAll('-',' . '),92,1075);c.fillStyle='#605f55';c.fillText('识别右侧方印，凭口令亲启',92,1190)
-let n=q.moduleCount,s=Math.floor(560/(n+8)),x=Math.round(1140-n*s/2),y=Math.round(1020-n*s/2);c.fillStyle='#192821';q.modules.forEach((row,j)=>row.forEach((v,i)=>{if(v)c.fillRect(x+i*s,y+j*s,s,s)}));return a
+let ink=['#28584f','#833f32','#304764'][theme],date=new Date().toLocaleDateString('sv-SE').replaceAll('-','.')
+c.fillStyle=ink;c.font='52px "Songti SC","Noto Serif CJK SC",serif';c.fillText(poems[theme],72,1015)
+c.font='30px "Songti SC","Noto Serif CJK SC",serif';c.fillText('见 字 如 晤     /     山 水 邮 局',74,864);c.fillRect(74,907,128,2)
+c.fillStyle='#736550';c.fillText('扫 印 启 笺',74,1223)
+c.save();c.translate(745,880);c.rotate(-.22);c.strokeStyle=c.fillStyle='#994531';c.globalAlpha=.8;c.lineWidth=3
+for(let radius of [94,86]){c.beginPath();c.arc(0,0,radius,0,7);c.stroke()}
+c.textAlign='center';c.font='24px "Songti SC","Noto Serif CJK SC",serif';c.fillText('山 水 邮 局',0,-38);c.fillText('第 0'+(theme+1)+' 景',0,54);c.font='bold 26px Georgia,serif';c.fillText(date,0,10)
+for(let y of [-22,22])c.fillRect(-80,y,160,2)
+for(let y of [-24,0,24]){c.beginPath();c.moveTo(-270,y);c.bezierCurveTo(-220,y-30,-160,y+30,-104,y);c.stroke()}c.restore()
+const n=q.moduleCount,s=Math.min(7,Math.floor(445/(n+8))),side=n*s,x=Math.round(1136-side/2),y=Math.round(1015-side/2)
+let seed=366,r=()=>((seed=seed*16807%2147483647)/2147483647)
+c.save();c.translate(x+side/2,y+side/2)
+let h=side/2+1.3*s+10
+for(let k=0;k<4;k++){
+ c.rotate(Math.PI/2)
+ for(let i=-h-4;i<h+5;i++){
+  let wobble=2*Math.sin(i/24)+Math.sin(i/7)+r()*2
+  for(let j=-12;j<=12;j++){
+   let edge=Math.abs(j-wobble),density=edge<4?.98:edge<7?.76:.12
+   if(j>=-9&&r()<density){c.globalAlpha=.56+r()*.44;c.fillStyle=r()<.45?'#ae2c1e':'#c53f26';c.fillRect(i,h+j,1.5,1.5)}
+  }
+ }
+}
+c.restore();c.fillStyle='#a62b1d';q.modules.forEach((row,j)=>row.forEach((v,i)=>{if(v)c.fillRect(x+i*s,y+j*s,s,s)}));return a
+
 }
 const bytes=()=>enc.encode(msg.value).length
 msg.oninput=()=>{$('count').textContent='余约 '+Math.floor((540-bytes())/3)+' 个汉字';$('seal').disabled=bytes()>540;if(bytes()>540)$('count').textContent='信笺已满，请删减约 '+Math.ceil((bytes()-540)/3)+' 个汉字'}
@@ -1541,11 +1637,11 @@ try{
 let plaintext=msg.value;let head='1'+theme,bin=reading?Uint8Array.from(atob(hash.slice(2).replaceAll('-','+').replaceAll('_','/')),v=>v.charCodeAt(0)):rand(28)
 let alg={name:'AES-GCM',iv:bin.slice(16,28),additionalData:enc.encode(head)},k=await key(bin.slice(0,16))
 if(reading){
-let clear=await crypto.subtle.decrypt(alg,k,bin.slice(28));$('letter').textContent=new TextDecoder().decode(clear);$('letter').hidden=false;$('lock').hidden=true;pw.value=''
+let clear=await crypto.subtle.decrypt(alg,k,bin.slice(28));if(!await ceremony())return;$('letter').textContent=new TextDecoder().decode(clear);$('letter').hidden=false;$('lock').hidden=true;pw.value=''
 }else{
 let cipher=await crypto.subtle.encrypt(alg,k,enc.encode(plaintext)),url=base+'#'+head+btoa(String.fromCharCode(...bin,...new Uint8Array(cipher))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
 if(head!=="1"+theme||plaintext!==msg.value)throw Error();let a=postcard(url),blob=await new Promise(r=>a.toBlob(r));file=new File([blob],'见字如晤.png',{type:'image/png'})
-if($('card').src)URL.revokeObjectURL($('card').src)
+if(!await ceremony())return; if($('card').src)URL.revokeObjectURL($('card').src)
 $('save').href=$('card').src=URL.createObjectURL(blob)
 $('share').hidden=!navigator.canShare?.({files:[file]})
 if(local){$('share').hidden=$('save').hidden=true;$('guide').innerHTML='<a target="_blank" rel="noopener">本机试拆 · 上线后可分享</a>';$('guide').firstChild.href=url}
